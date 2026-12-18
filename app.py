@@ -7,9 +7,9 @@ import numpy as np
 from flask import Flask,jsonify,request,Response
 from motor_ai import MotorHealthModel
 from motor_ai.preprocessing import CHANNELS
-from simulator import MotorSimulator,FAULTS
-from power_analytics import PowerAnalyzer
-from fault_info import FAULT_INFO
+from motor.simulator import MotorSimulator,FAULTS
+from motor.power_analytics import PowerAnalyzer
+from motor.fault_info import FAULT_INFO
 
 ROOT=Path(__file__).parent
 

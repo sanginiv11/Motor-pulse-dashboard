@@ -6,7 +6,7 @@ import numpy as np,pandas as pd
 from sklearn.metrics import classification_report,confusion_matrix
 from motor_ai import MotorHealthModel
 from motor_ai.preprocessing import extract_features,CHANNELS
-from simulator import MotorSimulator,FAULTS
+from motor.simulator import MotorSimulator,FAULTS
 
 def main():
     model=MotorHealthModel();rows=[];truth=[];pred=[]
