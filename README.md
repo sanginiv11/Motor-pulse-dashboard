@@ -1,6 +1,6 @@
 # MotorPulse
 
-[**Open the live dashboard ↗**](https://motor-pulse-dashboard.onrender.com/) · [Run locally](#run-locally) · [Gallery](#dashboard-gallery) · [Validation](#model-validation) · [Technical guide](docs/technical-guide.md)
+[**Open the live dashboard ↗**](https://ravishankarjha1.github.io/MotorPulse/#overview) · [Run locally](#run-locally) · [Gallery](#dashboard-gallery) · [Validation](#model-validation) · [Technical guide](docs/technical-guide.md)
 
 MotorPulse simulates a conveyor drive and classifies its operating condition from eight sensor channels. Watch the 3D motor, compare the simulated fault with the model’s prediction, and track power consumption as the load changes.
 
