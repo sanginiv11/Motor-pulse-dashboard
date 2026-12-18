@@ -2,8 +2,9 @@
 
 **MotorPulse** is a simulation-based industrial motor monitoring and predictive maintenance dashboard that combines **signal processing, machine learning, energy analytics, and real-time visualization** to monitor the operating condition of industrial motors.
 
-🌐 **Live Dashboard:**  
-https://motor-pulse-dashboard.onrender.com/
+**[Open the live dashboard](https://motor-pulse-dashboard.onrender.com/)**
+
+Render puts the demo to sleep after inactivity. If you see the startup screen, give it about a minute to wake up. If the page stays blank, refresh once.
 
 ---
 
