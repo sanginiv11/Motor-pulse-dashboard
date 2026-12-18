@@ -1,6 +1,6 @@
 # MotorPulse
 
-[**Open the live dashboard ↗**](https://motor-pulse-dashboard.onrender.com/) · [Run locally](#run-locally) · [Validation report](reports/pipeline_validation.json)
+[**Open the live dashboard ↗**](https://motor-pulse-dashboard.onrender.com/) · [Run locally](#run-locally) · [Gallery](#dashboard-gallery) · [Validation](#model-validation) · [Technical guide](docs/technical-guide.md)
 
 MotorPulse simulates a conveyor drive and classifies its operating condition from eight sensor channels. Watch the 3D motor, compare the simulated fault with the model’s prediction, and track power consumption as the load changes.
 
@@ -16,17 +16,33 @@ MotorPulse simulates a conveyor drive and classifies its operating condition fro
 
 The simulator covers healthy operation, belt misalignment, excessive load, mechanical imbalance, belt slip and bearing degradation.
 
+## Dashboard gallery
+
+These screenshots show the local simulator. Select any image to open it at full size.
+
+| Healthy drive | Power and energy |
+| --- | --- |
+| [![Healthy motor and predicted class probabilities](docs/images/overview.jpg)](docs/images/overview.jpg) | [![Power readings, cost estimates and metering assumptions](docs/images/energy.jpg)](docs/images/energy.jpg) |
+| **Fault index** | **Model validation** |
+| [![Fault descriptions and scenario controls](docs/images/index.jpg)](docs/images/index.jpg) | [![Replay metrics and session confusion matrix](docs/images/model.jpg)](docs/images/model.jpg) |
+
 ## How it works
 
-| Stage | Implementation |
-| --- | --- |
-| Signal replay | The [simulator](motor/simulator.py) replays voltage, current, power factor, motor RPM, belt speed, temperature, load and vibration at 1,000 samples per second. |
-| Feature extraction | Each 256-sample window produces [143 features](motor_ai/preprocessing.py), including RMS, crest factor, dominant frequency and correlations between channels. |
-| Fault classification | The [inference module](motor_ai/inference.py) averages class probabilities from Extra Trees and XGBoost. |
-| Energy tracking | The [power analyzer](motor/power_analytics.py) computes electrical power and accumulates energy use and cost by operating condition. |
-| Dashboard | [Flask](app.py) serves the data to [JavaScript charts](static/js/main.js) and a [Three.js conveyor model](static/js/twin.js). |
+```mermaid
+flowchart LR
+    A["8 simulated channels · 1 kHz"] --> B["256 ms windows"]
+    B --> C["143 features"]
+    C --> D["Extra Trees + XGBoost"]
+    D --> E["Fault probabilities"]
+    A --> F["Electrical power"]
+    F --> G["Energy and cost"]
+```
 
-## What the replay test showed
+The models vote with equal weight. The dashboard smooths their predictions, so the displayed diagnosis can lag a scenario change. Power calculations use the electrical samples directly.
+
+[Explore the pipeline and API](docs/technical-guide.md)
+
+## Model validation
 
 Across **1,440 non-overlapping windows**, the classifier matched the simulated condition **95.6%** of the time. Agreement fell from 100% with no added noise to 82.5% at the highest noise setting.
 
@@ -43,7 +59,7 @@ The test used [source data](data/combined_dataset.csv) available during training
 
 ## Run locally
 
-Use Python 3.12 or 3.13. The repository includes the dataset and trained models.
+Use Python 3.12 or 3.13 and a browser with WebGL for the 3D view. The repository includes the dataset and trained models.
 
 ```bash
 git clone https://github.com/sanginiv11/Motor-pulse-dashboard.git
@@ -65,15 +81,7 @@ npm test
 
 The frontend checks require Node.js and the active Python environment. They exercise chart updates, controls and 3D geometry.
 
-### Render deployment
-
-Use `pip install -r requirements.txt` as the build command. Start Gunicorn with one worker so all requests share the same in-memory simulation.
-
-```bash
-gunicorn --workers 1 --threads 4 --timeout 0 "app:create_app()"
-```
-
-[Health endpoint](https://motor-pulse-dashboard.onrender.com/api/health) · [Python dependencies](requirements.txt)
+[Reproduce the replay test](docs/technical-guide.md#reproduce-the-replay-report) · [Deploy on Render](docs/technical-guide.md#render-deployment)
 
 ---
 
