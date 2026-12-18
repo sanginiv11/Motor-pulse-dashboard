@@ -1,11 +1,12 @@
 """Command-line integration and numerical tests: python -m unittest discover -s tests"""
+from unittest.mock import patch
 import sys,unittest,math,json,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import numpy as np
 from app import Engine,create_app
-from power_analytics import PowerAnalyzer
-from simulator import FAULTS
+from motor.power_analytics import PowerAnalyzer
+from motor.simulator import FAULTS
 
 class PowerTests(unittest.TestCase):
     def setUp(self):self.p=PowerAnalyzer(ROOT/'data/combined_dataset.csv')
@@ -55,7 +56,9 @@ class IntegrationTests(unittest.TestCase):
             for _ in range(65):self.e.tick()
             self.assertEqual(self.e.ai['fault'],fault)
             self.assertFalse(self.e.ai['transition'])
-            r=self.client.get('/api/stream?cursor='+str(self.e.seq-2)).get_json()
+            # Manual ticks determine the cursor. Prevent extra wall-clock ticks on GET.
+            with patch.object(self.e, "advance"):
+                r=self.client.get('/api/stream?cursor='+str(self.e.seq-2)).get_json()
             self.assertEqual(len(r['rows']),2);self.assertEqual(len(r['rows'][0]['vib']),50)
             self.assertAlmostEqual(sum(self.e.ai['probabilities'].values()),1,5)
         self.assertEqual(self.e.cm.shape,(6,6))

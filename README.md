@@ -189,9 +189,10 @@ Motor-pulse-dashboard/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── fault_info.py
-├── power_analytics.py
-├── simulator.py
+├── motor/
+│   ├── fault_info.py
+│   ├── power_analytics.py
+│   └── simulator.py
 │
 ├── data/
 │   └── combined_dataset.csv
@@ -483,3 +484,7 @@ https://motor-pulse-dashboard.onrender.com/
 
 💻 **GitHub:**  
 https://github.com/sanginiv11/Motor-pulse-dashboard
+
+## Run the Python tests
+
+After installing the requirements, run `python -m unittest discover -s tests` from the repository root. The tests exercise simulated telemetry and energy calculations without physical hardware.
