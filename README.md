@@ -85,4 +85,4 @@ The frontend checks require Node.js and the active Python environment. They exer
 
 ---
 
-[Sangini Verma](https://github.com/sanginiv11) · Electronics & Telecommunication Engineering · Symbiosis Institute of Technology, Pune
+[Sangini Verma](https://github.com/sanginiv11) · [Ravi Jha](https://github.com/RaviShankarJha1) · Electronics & Telecommunication Engineering · Symbiosis Institute of Technology, Pune
